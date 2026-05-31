@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+[x-cloak] {
+    display: none !important;
+}
+
+#top-progress-bar {
+    @apply fixed inset-x-0 top-0 h-0.5 z-50 pointer-events-none;
+    transform: scaleX(0);
+    transform-origin: left;
+    opacity: 0;
+    background: linear-gradient(90deg, rgb(16 185 129), rgb(52 211 153), rgb(163 230 53));
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+}
+
+#top-progress-bar.is-active {
+    opacity: 1;
+    transform: scaleX(0.35);
+}
+
+#top-progress-bar.is-complete {
+    opacity: 1;
+    transform: scaleX(1);
+}
+
+#ajax-page-content,
+#project-page {
+    transition: opacity 0.15s ease;
+}
+
+#ajax-page-content.is-swapping,
+#project-page.is-swapping {
+    opacity: 0.92;
+}
+
+.ajax-fade-in {
+    animation: ajaxFadeIn 0.25s ease-out;
+}
+
+@keyframes ajaxFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #top-progress-bar,
+    #ajax-page-content,
+    #project-page,
+    .ajax-fade-in {
+        transition: none !important;
+        animation: none !important;
+    }
+}
